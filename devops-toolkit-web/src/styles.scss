@@ -1,10 +1,64 @@
 @import "primeicons/primeicons.css";
 
-body {
-  font-family: sans-serif;
+/*--------------------------------------------------------------
+# Theme tokens (navy + orange, modelled on cirruscape.com)
+--------------------------------------------------------------*/
+:root {
+  --tbs-navy: #232f3e;
+  --tbs-navy-light: #2e3b4e;
+  --tbs-orange: #ff9900;
+  --tbs-orange-dark: #ec7211;
+  --tbs-bg: #f4f6f8;
+  --tbs-ink: #1b2733;
+  --tbs-muted: #5b6b7b;
+  --tbs-border: #dde3ea;
+  --tbs-radius: 10px;
+  --tbs-shadow: 0 2px 8px rgba(35, 47, 62, 0.08);
+  --tbs-shadow-hover: 0 10px 30px rgba(35, 47, 62, 0.16);
+
+  // Bootstrap 5.3 overrides
+  --bs-body-font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  --bs-body-color: var(--tbs-ink);
+  --bs-body-bg: var(--tbs-bg);
+  --bs-primary: var(--tbs-orange-dark);
+  --bs-primary-rgb: 236, 114, 17;
+  --bs-link-color: var(--tbs-orange-dark);
+  --bs-link-color-rgb: 236, 114, 17;
+  --bs-link-hover-color: #b85a0d;
+  --bs-border-color: var(--tbs-border);
+  --bs-border-radius: var(--tbs-radius);
+
+  // PrimeNG (lara) overrides
+  --primary-color: var(--tbs-orange-dark);
+  --primary-color-text: #ffffff;
+  --highlight-bg: #fff3e0;
+  --highlight-text-color: var(--tbs-navy);
+  --font-family: var(--bs-body-font-family);
+  --border-radius: 6px;
 }
 
-/* You can add global styles to this file, and also import other style files */
+body {
+  font-family: var(--bs-body-font-family);
+  color: var(--tbs-ink);
+  background: var(--tbs-bg);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5 {
+  color: var(--tbs-navy);
+  font-weight: 700;
+}
+
+a {
+  text-decoration: none;
+  &:hover, &:focus {
+    text-decoration: underline;
+  }
+}
+
+/*--------------------------------------------------------------
+# Layout helpers
+--------------------------------------------------------------*/
 .top-buffer {
   padding-top: 1rem;
 }
@@ -14,23 +68,199 @@ body {
 }
 
 .hint {
-  font-style: italic;
-  color: darkslategray;
+  font-style: normal;
+  font-size: 0.875rem;
+  color: var(--tbs-muted);
+}
+
+.page {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.container-fluid {
+  padding: 1.5rem 2rem;
+}
+
+.page-title {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 0.25rem;
+}
+
+.container-fluid > .row:first-child h1 {
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 3px solid var(--tbs-orange);
+  display: inline-block;
+}
+
+.strong {
+  font-weight: 600;
+  color: var(--tbs-navy);
+}
+
+/* Inline status messages used by components */
+.alert {
+  display: block;
+  color: #b42318;
+  font-weight: 600;
+  padding: 0 2rem;
+}
+
+.info {
+  display: block;
+  color: #1a7f4b;
+  font-weight: 600;
+  padding: 0 2rem;
 }
 
 /*--------------------------------------------------------------
 # Cards
 --------------------------------------------------------------*/
-.thumbnail:hover {
-  position: relative;
-  top:-5px;
-  left:-5px;
-  height: 150px;
-  display:block;
-  z-index:999;
+.card {
+  background: #fff;
+  border: 1px solid var(--tbs-border);
+  border-radius: var(--tbs-radius);
+  box-shadow: var(--tbs-shadow);
+  overflow: hidden;
 }
 
-/* The following allow cards in group to have equal heights */
+.card-header {
+  background: #fff;
+  color: var(--tbs-navy);
+  font-weight: 600;
+  border-bottom: 1px solid var(--tbs-border);
+  border-top: 3px solid var(--tbs-orange);
+
+  h4, h5 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+}
+
+.card-deck .card .card-title {
+  font-weight: 700;
+}
+
+.card .dark {
+  background-color: var(--tbs-navy);
+  color: white;
+}
+
+/*--------------------------------------------------------------
+# Buttons
+--------------------------------------------------------------*/
+.btn {
+  border-radius: 8px;
+  font-weight: 600;
+  transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--tbs-orange);
+  --bs-btn-border-color: var(--tbs-orange);
+  --bs-btn-color: var(--tbs-navy);
+  --bs-btn-hover-bg: var(--tbs-orange-dark);
+  --bs-btn-hover-border-color: var(--tbs-orange-dark);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--tbs-orange-dark);
+  --bs-btn-active-border-color: var(--tbs-orange-dark);
+  --bs-btn-active-color: #fff;
+  --bs-btn-disabled-bg: var(--tbs-orange);
+  --bs-btn-disabled-border-color: var(--tbs-orange);
+  --bs-btn-disabled-color: var(--tbs-navy);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--tbs-navy);
+  --bs-btn-border-color: var(--tbs-navy);
+  --bs-btn-hover-bg: var(--tbs-navy);
+  --bs-btn-hover-border-color: var(--tbs-navy);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--tbs-navy);
+  --bs-btn-active-border-color: var(--tbs-navy);
+  --bs-btn-active-color: #fff;
+}
+
+/* PrimeNG buttons */
+.p-button {
+  background: var(--tbs-navy);
+  border-color: var(--tbs-navy);
+  font-weight: 600;
+
+  &:enabled:hover {
+    background: var(--tbs-navy-light);
+    border-color: var(--tbs-navy-light);
+  }
+  &:focus-visible {
+    box-shadow: 0 0 0 0.2rem rgba(255, 153, 0, 0.45);
+  }
+}
+
+.p-button.p-button-success {
+  background: var(--tbs-orange);
+  border-color: var(--tbs-orange);
+  color: var(--tbs-navy);
+
+  &:enabled:hover {
+    background: var(--tbs-orange-dark);
+    border-color: var(--tbs-orange-dark);
+    color: #fff;
+  }
+}
+
+/*--------------------------------------------------------------
+# Data tables (PrimeNG)
+--------------------------------------------------------------*/
+.p-datatable {
+  .p-datatable-thead > tr > th {
+    background: var(--tbs-navy);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-color: var(--tbs-navy-light);
+
+    .p-sortable-column-icon,
+    .p-column-filter-menu-button {
+      color: #cdd6e0;
+    }
+  }
+
+  .p-datatable-tbody > tr {
+    color: var(--tbs-ink);
+
+    > td {
+      border-color: var(--tbs-border);
+    }
+
+    &.p-highlight {
+      background: #fff3e0;
+      color: var(--tbs-navy);
+    }
+  }
+
+  &.p-datatable-striped .p-datatable-tbody > tr:nth-child(even) {
+    background: #f7f9fb;
+  }
+
+  .p-datatable-tbody > tr:not(.p-highlight):hover {
+    background: #fff8ec;
+  }
+}
+
+.p-paginator {
+  background: transparent;
+  .p-paginator-pages .p-paginator-page.p-highlight {
+    background: #fff3e0;
+    border-color: var(--tbs-orange);
+    color: var(--tbs-navy);
+  }
+}
+
+/* Thumbnails and layout helpers kept from the original styles */
 .card-group {
   display: flex;
   width: 100%;
@@ -38,23 +268,12 @@ body {
 
 .card-deck .card {
   display: flex;
-  //flex: 1 1 auto;
   flex-direction: column;
   justify-content: space-between;
 }
 
 .card-block {
   flex: 1 1 auto;
-}
-
-.card-deck .card .card-title {
-  font-weight: bold;
-}
-
-
-.card .dark {
-  background-color: #424242;
-  color: white;
 }
 
 .tbs-center {
@@ -64,4 +283,22 @@ body {
   transform: translateX(-50%) translateY(-50%);
   -moz-transform: translateX(-50%) translateY(-50%);
   -webkit-transform: translateX(-50%) translateY(-50%);
+}
+
+/*--------------------------------------------------------------
+# Amplify authenticator (login page)
+--------------------------------------------------------------*/
+[data-amplify-authenticator] {
+  --amplify-components-button-primary-background-color: var(--tbs-navy);
+  --amplify-components-button-primary-hover-background-color: var(--tbs-navy-light);
+  --amplify-components-button-primary-active-background-color: var(--tbs-navy-light);
+  --amplify-components-button-primary-focus-background-color: var(--tbs-navy-light);
+  --amplify-components-button-link-color: var(--tbs-orange-dark);
+  --amplify-components-tabs-item-active-color: var(--tbs-orange-dark);
+  --amplify-components-tabs-item-active-border-color: var(--tbs-orange);
+  --amplify-components-tabs-item-hover-color: var(--tbs-orange-dark);
+  --amplify-components-fieldcontrol-focus-border-color: var(--tbs-orange);
+  --amplify-components-authenticator-router-box-shadow: var(--tbs-shadow-hover);
+  --amplify-components-authenticator-router-border-width: 0;
+  --amplify-components-authenticator-router-border-radius: 14px;
 }

@@ -1,0 +1,71 @@
+.tbs-navbar {
+  background: #232f3e;
+  padding: 0.6rem 1.5rem;
+  border-bottom: 3px solid #ff9900;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-right: 2rem;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  .brand-mark {
+    background: #ff9900;
+    border-radius: 8px;
+    padding: 3px;
+  }
+
+  .brand-name {
+    background: linear-gradient(90deg, #fff, #ff9900);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .nav-link {
+    color: #fff;
+    font-weight: 500;
+    padding: 0.5rem 0.9rem;
+    cursor: pointer;
+    transition: color 0.15s;
+
+    &:hover,
+    &:focus,
+    &.show {
+      color: #ff9900;
+      text-decoration: none;
+    }
+  }
+
+  .dropdown-menu {
+    background: #2e3b4e;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 2px solid #ff9900;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    margin-top: 0;
+  }
+
+  .dropdown-item {
+    color: #e6ebf0;
+    cursor: pointer;
+    padding: 0.5rem 1.2rem;
+
+    &:hover,
+    &:focus {
+      background: rgba(255, 153, 0, 0.15);
+      color: #ff9900;
+      text-decoration: none;
+    }
+  }
+}

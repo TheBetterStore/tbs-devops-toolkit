@@ -1,8 +1,8 @@
-<nav *ngIf="!isLoading" class="navbar navbar-expand navbar-dark bg-dark">
+<nav *ngIf="!isLoading" class="navbar navbar-expand navbar-dark tbs-navbar">
   <!-- Navbar brand -->
   <a class="navbar-brand" href="#">
-    DevOps Toolkit &nbsp;
-    <img src="assets/images/toolbox-logo.png" height="50px" alt="toolkit"/>
+    <img src="assets/images/toolbox-logo.png" height="34px" alt="" class="brand-mark"/>
+    <span class="brand-name">DevOps Toolkit</span>
   </a>
   <!-- Collapse button -->
   <button class="navbar-toggler" type="button" data-toggle="collapse" aria-expanded="false" aria-label="Toggle navigation">
@@ -74,7 +74,7 @@
   <div *ngIf="!login" class="my-0">
     <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
       <li class="nav-item dropdown">
-        <a class="nav-link" href="/login">Login/Signup</a>
+        <a class="nav-link" href="/login">Sign in</a>
       </li>
     </ul>
   </div>

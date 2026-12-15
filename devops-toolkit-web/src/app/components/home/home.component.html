@@ -5,6 +5,7 @@
   <div class="row text-center">
     <div *ngIf="isViewer()" class="col-12">
       <h1 class="page-title">DevOps Toolkit</h1>
+      <p class="subtitle">Operations console for your AWS environment</p>
     </div>
     <div *ngIf="!isViewer()" class="col-12">
       <div class="row">
@@ -21,71 +22,45 @@
   </div>
 
   <div *ngIf="isViewer()" class="row">
-    <div class="col-lg-2"></div>
-    <div class="col-lg-8 col-12">
-      <p class="top-buffer-x2">
-        IT administration site for performing devops functions on AWS.
-      </p>
-      <div class="card-group top-buffer">
+    <div class="col-lg-1"></div>
+    <div class="col-lg-10 col-12">
+      <div class="tool-grid top-buffer-x2">
 
-        <div class="card sidemargin">
-          <div class="card-header h-100">
+        <a class="tool-card" [routerLink]="'/stacks'">
+          <img class="tool-img" src="/assets/images/stacks.jpg" alt="" />
+          <div class="tool-body">
             <h5>Stacks</h5>
-            <div>
-              <a href="#" [routerLink]="'/stacks'">
-                <img class="card-img thumbnail" src="/assets/images/stacks.jpg" height="140px" />
-              </a>
-            </div>
-
-            <div class="card-body small">
-              <span>Deployed AWS Cloudformation stacks.</span>
-            </div>
-
+            <p>Deployed AWS Cloudformation stacks.</p>
+            <span class="tool-link">Open <i class="pi pi-arrow-right"></i></span>
           </div>
-        </div>
+        </a>
 
-        <div class="card sidemargin">
-          <div class="card-header h-100">
+        <a class="tool-card" [routerLink]="'/parameters'" [queryParams]="{prefix: '/'}">
+          <img class="tool-img" src="/assets/images/parameters.jpg" alt="" />
+          <div class="tool-body">
             <h5>Parameters</h5>
-            <div>
-              <a href="#" [routerLink]="'/parameters'" [queryParams]="{prefix: '/'}" >
-                <img class="card-img-top thumbnail" src="/assets/images/parameters.jpg" height="140px" />
-              </a>
-            </div>
-            <div class="card-body small">
-              <span>Manage SSM Parameter Store parameters.</span>
-            </div>
-
+            <p>Manage SSM Parameter Store parameters.</p>
+            <span class="tool-link">Open <i class="pi pi-arrow-right"></i></span>
           </div>
-        </div>
+        </a>
 
-        <div class="card sidemargin">
-          <div class="card-header h-100">
+        <a class="tool-card" [routerLink]="'/app-error-configs'">
+          <img class="tool-img" src="/assets/images/errors.jpg" alt="" />
+          <div class="tool-body">
             <h5>Error Mgmt</h5>
-            <div>
-              <a href="#" [routerLink]="'/app-error-configs'">
-                <img class="card-img-top thumbnail"  src="/assets/images/errors.jpg" height="140px" />
-              </a>
-            </div>
-            <div class="card-body small">
-              <span>Manage application errors.</span>
-            </div>
+            <p>Manage application errors.</p>
+            <span class="tool-link">Open <i class="pi pi-arrow-right"></i></span>
           </div>
-        </div>
+        </a>
 
-        <div class="card sidemargin">
-          <div class="card-header h-100">
+        <a class="tool-card" [routerLink]="'/compliance'">
+          <img class="tool-img" src="/assets/images/check-mark.png" alt="" />
+          <div class="tool-body">
             <h5>AWS Compliance</h5>
-            <div>
-              <a href="#" [routerLink]="'/compliance'">
-                <img class="card-img-top thumbnail"  src="/assets/images/check-mark.png" height="140px" />
-              </a>
-            </div>
-            <div class="card-body small">
-              <span>View/manage AWS Compliance of deployed resources.</span>
-            </div>
+            <p>View/manage AWS Compliance of deployed resources.</p>
+            <span class="tool-link">Open <i class="pi pi-arrow-right"></i></span>
           </div>
-        </div>
+        </a>
 
       </div>
     </div>
